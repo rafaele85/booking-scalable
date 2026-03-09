@@ -4,7 +4,7 @@ export const readDatabaseConfig: TypeOrmModuleOptions = {
     name: 'read',
     type: 'postgres',
     host: 'localhost',
-    port: 5433,
+    port: 5434,
     username: 'booking',
     password: 'booking',
     database: 'booking_read',
