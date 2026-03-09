@@ -1,0 +1,26 @@
+services:
+  postgres-write:
+    image: postgres:16
+    environment:
+      - POSTGRES_DB=booking_events
+      - POSTGRES_USER=booking
+      - POSTGRES_PASSWORD=booking
+    ports:
+      - '5433:5432'
+    volumes:
+      - pg-write-data:/var/lib/postgresql/data
+
+  postgres-read:
+    image: postgres:16
+    environment:
+      - POSTGRES_DB=booking_read
+      - POSTGRES_USER=booking
+      - POSTGRES_PASSWORD=booking
+    ports:
+      - '5434:5432'
+    volumes:
+      - pg-read-data:/var/lib/postgresql/data
+
+volumes:
+  pg-read-data:
+  pg-write-data:
