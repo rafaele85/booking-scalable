@@ -14,7 +14,7 @@ export class EventEntity {
   eventType!: string;
 
   @Column('jsonb')
-  payload!: Record<string, unknown>;
+  payload!: object;
 
   @Column('int')
   version!: number;
