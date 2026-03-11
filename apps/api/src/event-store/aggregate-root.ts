@@ -1,7 +1,4 @@
-export type DomainEvent = {
-  eventType: string;
-  payload: object;
-};
+import { DomainEvent } from "@booking/shared";
 
 export abstract class AggregateRoot {
   private uncommittedEvents: DomainEvent[] = [];
