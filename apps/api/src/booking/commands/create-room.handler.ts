@@ -9,9 +9,10 @@ export class CreateRoomHandler implements ICommandHandler<CreateRoomCommand> {
 
   execute = async (command: CreateRoomCommand): Promise<void> => {
     const room = new Room();
-    room.create(command.roomId, command.name, command.maxOccupancy);
+    const roomId = crypto.randomUUID();
+    room.create(roomId, command.name, command.maxOccupancy);
     await this.eventStore.append(
-      command.roomId,
+      roomId,
       0,
       room.getUncommittedEvents(),
     );
