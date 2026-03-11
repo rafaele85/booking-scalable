@@ -13,3 +13,12 @@ export const createRoom = async (body: { name: string; maxOccupancy: number }) =
     });
     return res.json();
 };
+
+export const createReservation = async (body: { roomId: string; reservationId: string; checkIn: string; checkOut: string }) => {
+    const res = await fetch(`${BASE}/booking/reservations`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    return res.json();
+};

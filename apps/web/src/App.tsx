@@ -20,6 +20,7 @@ export const App = () => {
     <div>
       <h1>Booking</h1>
       <CreateRoomForm onCreated={loadRooms} />
+      <CreateReservationForm rooms={rooms} onCreated={loadRooms} />
       <h2>Rooms</h2>
       <ul>
         {rooms.map((r) => (
