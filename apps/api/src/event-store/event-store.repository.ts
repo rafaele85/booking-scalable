@@ -41,4 +41,8 @@ export class EventStoreRepository {
       throw err;
     }
   };
+
+  loadAll = (): Promise<DomainEvent[]> => {
+    return this.repo.find({ order: { timestamp: 'ASC' } }) as Promise<DomainEvent[]>;
+  };
 }
