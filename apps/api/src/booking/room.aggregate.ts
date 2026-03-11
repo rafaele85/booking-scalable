@@ -103,4 +103,17 @@ export class Room extends AggregateRoot {
     }
     this.raise({ eventType: EventType.CheckedOut, payload: { reservationId } });
   };
+
+  createReservation = (reservationId: string, checkIn: string, checkOut: string): void => {
+    const hasOverlap = this.reservations.some(
+      (r) => !r.cancelled && checkIn < r.checkOut && checkOut > r.checkIn,
+    );
+    if (hasOverlap) {
+      throw new Error(`Room ${this.id} is not available for ${checkIn} to ${checkOut}`);
+    }
+    this.raise({
+      eventType: EventType.ReservationCreated,
+      payload: { reservationId, checkIn, checkOut },
+    });
+  };
 }

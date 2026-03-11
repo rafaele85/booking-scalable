@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { EventEntity } from './event.entity';
+import { DomainEvent } from '@booking/shared';
 
 @Injectable()
 export class EventStoreRepository {
@@ -10,11 +11,11 @@ export class EventStoreRepository {
     private readonly repo: Repository<EventEntity>,
   ) {}
 
-  load = async (streamId: string): Promise<EventEntity[]> => {
+  load = async (streamId: string): Promise<DomainEvent[]> => {
     return this.repo.find({
       where: { streamId },
       order: { version: 'ASC' },
-    });
+    }) as Promise<DomainEvent[]>;
   };
 
   append = async (

@@ -18,3 +18,5 @@ export type DomainEvent =
   | { eventType: EventType.ReservationCancelled; payload: ReservationCancelledPayload }
   | { eventType: EventType.CheckedIn; payload: CheckedInPayload }
   | { eventType: EventType.CheckedOut; payload: CheckedOutPayload };
+
+  
